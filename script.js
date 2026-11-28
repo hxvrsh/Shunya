@@ -97,6 +97,7 @@ function newProblem() {
 
 }
 
+
 function checkAnswer() {
 
     const userAnswer = Number(answerInput.value);
@@ -106,15 +107,28 @@ function checkAnswer() {
         return;
     }
 
-    if (userAnswer === correctAnswer) {
-        feedback.textContent = "Correct!";
-        answerInput.value = "";
+    const isCorrect = correctAnswer < 0
+        ? Math.abs(userAnswer) === Math.abs(correctAnswer)
+        : userAnswer === correctAnswer;
+
+    if (isCorrect) {
+
+        const previousAnswer = correctAnswer;
+
         newProblem();
+
+        if (previousAnswer < 0) {
+            feedback.textContent = `Correct! The answer was ${previousAnswer} (negative).`;
+        } else {
+            feedback.textContent = "Correct!";
+        }
+
     } else {
         feedback.textContent = "Incorrect. Try again.";
     }
 
 }
+
 
 checkButton.addEventListener("click", checkAnswer);
 
